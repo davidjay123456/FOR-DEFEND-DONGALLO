@@ -1,0 +1,179 @@
+body {
+  margin: 0;
+  color: #1f2937;
+  background: #f0f4f8;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Header & Nav */
+header {
+  display: flex;
+  gap: 10px;
+  padding: 14px 18px;
+  color: #fff;
+  background: #0984e3;
+  align-items: center;
+  justify-content: space-between;
+}
+
+nav a {
+  margin: 0 6px;
+  padding: 6px 10px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 6px;
+}
+
+nav a:hover,
+nav a.active {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.logout {
+  background: #d63031;
+}
+
+/* Main container */
+main {
+  max-width: 1000px;
+  margin: 22px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .1);
+}
+
+.table-section h3 {
+  margin: 0 0 12px;
+  color: #0984e3;
+  text-align: center;
+}
+
+/* Flash */
+.flash {
+  margin: 10px 0 14px;
+  padding: 10px 12px;
+  color: #256029;
+  background: #e8f5e9;
+  border: 1px solid #c8e6c9;
+  border-radius: 8px;
+}
+
+/* Table */
+.table-section {
+  overflow-x: auto;           /* horizontal scroll on small screens */
+}
+
+table {
+  width: 100%;
+  min-width: 720px;           /* keep columns readable */
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  color: #fff;
+  background: #0984e3;
+}
+
+tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+tr:hover {
+  background: #f1f1f1;
+}
+
+.no-data {
+  margin-top: 14px;
+  color: #555;
+  text-align: center;
+  font-style: italic;
+}
+
+/* Status pill */
+.status-badge {
+  display: inline-block;
+  padding: 5px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  border-radius: 999px;
+}
+
+.status-Pending {
+  color: #856404;
+  background: #fff3cd;
+  border-color: #ffe8a1;
+}
+
+.status-In\ Progress {
+  color: #004085;
+  background: #cce5ff;
+  border-color: #99caff;
+}
+
+.status-Completed {
+  color: #155724;
+  background: #d4edda;
+  border-color: #b7e5c0;
+}
+
+.status-Cancelled {
+  color: #721c24;
+  background: #f8d7da;
+  border-color: #f1b0b7;
+}
+
+/* Inline form (Status column) */
+.table-section form {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.table-section select {
+  padding: 7px 9px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.table-section button {
+  padding: 7px 11px;
+  color: #fff;
+  background: #0984e3;
+  border: 0;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.table-section button:hover {
+  background: #0a6ec0;
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  /* Hide Description column to save space */
+  th:nth-child(5),
+  td:nth-child(5) { display: none; }
+}
+
+@media (max-width: 640px) {
+  header { flex-wrap: wrap; gap: 8px; }
+  nav a { margin: 0 4px; }
+  main { padding: 16px; }
+  th, td { padding: 10px; }
+
+  /* Also hide Request Type on very small screens */
+  th:nth-child(4),
+  td:nth-child(4) { display: none; }
+}
